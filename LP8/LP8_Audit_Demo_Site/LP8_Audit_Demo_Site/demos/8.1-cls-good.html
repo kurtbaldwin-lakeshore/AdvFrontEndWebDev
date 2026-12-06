@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLS demo: with width and height | Driftless demos</title>
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="wrap"><h1>CLS demo: with width and height</h1><p>Driftless Cycle Co. teaching demo</p></div></header>
+  <nav class="site-nav" aria-label="Demo pages"><div class="wrap"><ul>
+    <li><a href="8.1-cls-bad.html">8.1 CLS bad</a></li>
+    <li><a href="8.1-cls-good.html" aria-current="page">8.1 CLS good</a></li>
+    <li><a href="8.1-image-lab.html">8.1 Image lab</a></li>
+    <li><a href="8.2-alt-text.html">8.2 Alt text</a></li>
+    <li><a href="8.3-aria-demo.html">8.3 ARIA</a></li>
+  </ul></div></nav>
+  <main id="main"><div class="wrap">
+    <p class="panel good"><strong>GOOD:</strong> the image tag has width and height attributes. The image arrives 1.5 seconds after the page, as on a slow connection.</p>
+    <p>Layout shift score so far: <output class="readout" id="cls">0.000</output> (good is under 0.1)</p>
+    <img id="late" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Driftless Cycle Co. storefront with a green sign" width="800" height="320">
+    <div class="cols">
+      <div class="panel"><h2 style="margin-top:0">Tune-ups</h2><p>Safety check, gears, brakes and a clean drivetrain. Most tune-ups are done in two days.</p></div>
+      <div class="panel"><h2 style="margin-top:0">Fittings</h2><p>A 45 minute fitting makes any bike more comfortable. Free with a bike purchase.</p></div>
+      <div class="panel"><h2 style="margin-top:0">Group rides</h2><p>Saturday gravel loop and Tuesday road night. All paces are welcome.</p></div>
+    </div>
+    <div class="panel"><h2 style="margin-top:0">Repair prices</h2><p>Flat fix $10. Basic tune-up $75. Full overhaul $180. We call before any work over the quote.</p><p>Watch this whole block when the image above appears.</p></div>
+    <div class="panel"><h2 style="margin-top:0">Opening hours</h2><p>Tuesday to Saturday, 10am to 6pm. Closed Sunday and Monday.</p></div>
+    <p><a class="btn" href="#main">Book a fitting</a></p>
+  </div></main>
+  <footer class="site-footer"><div class="wrap"><p>&copy; 2026 Driftless Cycle Co. Teaching demo.</p></div></footer>
+  <script>
+    // Simulates a slow connection: the image arrives 1.5 seconds after the text.
+    var out = document.getElementById('cls'), total = 0;
+    new PerformanceObserver(function (list) {
+      list.getEntries().forEach(function (e) { if (!e.hadRecentInput) { total += e.value; } });
+      out.textContent = total.toFixed(3);
+    }).observe({ type: 'layout-shift', buffered: true });
+    setTimeout(function () { document.getElementById('late').src = 'images/shop.svg'; }, 1500);
+  </script>
+</body>
+</html>

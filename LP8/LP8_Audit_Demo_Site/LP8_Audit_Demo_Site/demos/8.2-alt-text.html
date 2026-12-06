@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alt text: bad and good | Driftless demos</title>
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="wrap"><h1>Alt text: bad and good</h1><p>Driftless Cycle Co. teaching demo</p></div></header>
+  <nav class="site-nav" aria-label="Demo pages"><div class="wrap"><ul>
+    <li><a href="8.1-cls-bad.html">8.1 CLS bad</a></li>
+    <li><a href="8.1-cls-good.html">8.1 CLS good</a></li>
+    <li><a href="8.1-image-lab.html">8.1 Image lab</a></li>
+    <li><a href="8.2-alt-text.html" aria-current="page">8.2 Alt text</a></li>
+    <li><a href="8.3-aria-demo.html">8.3 ARIA</a></li>
+  </ul></div></nav>
+  <main id="main"><div class="wrap">
+    <div class="cols">
+      <div class="panel bad"><h2 style="margin-top:0">Weak</h2>
+        <img src="images/bike-gravel.svg" width="400" height="300" alt="image">
+        <p>alt="image". A screen reader says "image". Google learns nothing.</p>
+        <figure style="margin:1rem 0 0"><img src="images/bike-gravel.svg" width="400" height="300" alt="Gravel bike: our gravel bike for $1,149"><figcaption>Gravel bike: our gravel bike for $1,149</figcaption></figure>
+        <p>Alt text that repeats the caption right beside it is read twice.</p></div>
+      <div class="panel good"><h2 style="margin-top:0">Good</h2>
+        <img src="images/bike-gravel.svg" width="400" height="300" alt="Gold gravel bike with wide tires leaning on a kickstand">
+        <p>Describes what the image shows and why it is there.</p>
+        <figure style="margin:1rem 0 0"><img src="images/bike-gravel.svg" width="400" height="300" alt="Gold gravel bike with wide tires"><figcaption>Our gravel bike, $1,149</figcaption></figure>
+        <p>Caption carries the price. Alt describes the picture.</p></div>
+    </div>
+  </div></main>
+  <footer class="site-footer"><div class="wrap"><p>&copy; 2026 Driftless Cycle Co. Teaching demo.</p></div></footer>
+</body>
+</html>

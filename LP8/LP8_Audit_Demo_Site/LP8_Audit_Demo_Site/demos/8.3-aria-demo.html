@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARIA demo | Driftless demos</title>
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="wrap"><h1>ARIA demo</h1><p>Driftless Cycle Co. teaching demo</p></div></header>
+  <nav class="site-nav" aria-label="Demo pages"><div class="wrap"><ul>
+    <li><a href="8.1-cls-bad.html">8.1 CLS bad</a></li>
+    <li><a href="8.1-cls-good.html">8.1 CLS good</a></li>
+    <li><a href="8.1-image-lab.html">8.1 Image lab</a></li>
+    <li><a href="8.2-alt-text.html">8.2 Alt text</a></li>
+    <li><a href="8.3-aria-demo.html" aria-current="page">8.3 ARIA</a></li>
+  </ul></div></nav>
+  <main id="main"><div class="wrap">
+    <h2>A. ARIA describes, it does not behave</h2>
+    <div class="cols">
+      <div class="panel bad"><h3 style="margin-top:0">&lt;div role="button"&gt;</h3>
+        <div class="fake-btn" id="fake" role="button" tabindex="0">Fake button</div>
+        <p>Tab to it. Press Enter or Space. Nothing happens, because there is no key handler. Click works.</p><p id="fake-out" role="status"></p></div>
+      <div class="panel good"><h3 style="margin-top:0">&lt;button&gt;</h3>
+        <button class="btn" id="real" type="button">Real button</button>
+        <p>Same keys. Enter and Space work with no extra code.</p><p id="real-out" role="status"></p></div>
+    </div>
+
+    <h2>B. aria-labelledby names the dialog from its heading</h2>
+    <button class="btn" id="open-dlg" type="button">Open dialog</button>
+    <div class="modal" id="modal">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <h2 id="dialog-title" style="margin-top:0">Confirm deletion</h2>
+        <p>This cannot be undone.</p>
+        <button class="btn" id="close-dlg" type="button">Delete</button>
+        <button class="btn" id="cancel-dlg" type="button" style="background:#4a5650">Cancel</button>
+      </div>
+    </div>
+    <p>DevTools, Accessibility panel: the dialog's computed name is "Confirm deletion". Edit the h2 text and the name follows.</p>
+
+    <h2>C. aria-label with visible text: the common mistake</h2>
+    <div class="cols">
+      <div class="panel bad"><a href="#main" aria-label="Click here">Read our repair guide</a><p>The label overrides the visible text. A screen reader says "Click here". Voice control users saying "click Read our repair guide" fail.</p></div>
+      <div class="panel good"><a href="#main">Read our repair guide</a><p>No ARIA needed. The visible text is the name.</p></div>
+    </div>
+
+    <h2>D. aria-live</h2>
+    <button class="btn" id="save" type="button">Save</button>
+    <button class="btn" id="fail" type="button" style="background:#9b1c1c">Trigger an error</button>
+    <p id="status" aria-live="polite" aria-atomic="true" class="status"></p>
+    <p id="alert" role="alert" class="error"></p>
+    <p>Live regions announce when their text <em>changes</em>. Both are empty on load and filled by JavaScript.</p>
+
+    <h2>E. Icon-only button and sr-only text</h2>
+    <button class="icon-btn" type="button" aria-label="Add to cart"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 4h2l2.4 10h9.2L19 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></button>
+    <p><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="sr-only">4 out of 5 stars</span> Customer rating</p>
+    <p><a href="https://example.com">Bike safety guide<span class="sr-only"> (opens in new tab)</span></a></p>
+  </div></main>
+  <footer class="site-footer"><div class="wrap"><p>&copy; 2026 Driftless Cycle Co. Teaching demo.</p></div></footer>
+  <script>
+    // A: fake button, click only
+    document.getElementById('fake').addEventListener('click', function () { document.getElementById('fake-out').textContent = 'The div was clicked.'; });
+    document.getElementById('real').addEventListener('click', function () { document.getElementById('real-out').textContent = 'The button was activated.'; });
+    // B: dialog
+    var modal = document.getElementById('modal'), opener = null;
+    function openModal(e) { opener = e.currentTarget; modal.classList.add('open'); document.getElementById('close-dlg').focus(); }
+    function closeModal() { modal.classList.remove('open'); if (opener) { opener.focus(); } }
+    document.getElementById('open-dlg').addEventListener('click', openModal);
+    document.getElementById('close-dlg').addEventListener('click', closeModal);
+    document.getElementById('cancel-dlg').addEventListener('click', closeModal);
+    modal.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeModal(); return; }
+      if (e.key === 'Tab') {
+        var f = modal.querySelectorAll('button'), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    // D: live regions
+    var n = 0;
+    document.getElementById('save').addEventListener('click', function () { n++; document.getElementById('status').textContent = 'Form saved successfully (' + n + ').'; });
+    document.getElementById('fail').addEventListener('click', function () { document.getElementById('alert').textContent = 'Error: Email address is required.'; });
+  </script>
+</body>
+</html>
