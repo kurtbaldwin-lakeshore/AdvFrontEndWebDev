@@ -1,0 +1,19 @@
+/* Extra styles for the 8.1 lazy loading demo pages only */
+.hero { width: 100%; height: auto; border-radius: 0.75rem; margin: 0 0 1.5rem; }
+.long { min-height: 170rem; }
+.long p { max-width: 42rem; margin-bottom: 12rem; }
+.long h2 { margin-top: 8rem; }
+code { background: #e8ece9; padding: 0.1rem 0.35rem; border-radius: 0.25rem; }
+.readout-box {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 5;
+  width: 17rem; max-height: 60vh; overflow: auto;
+  background: #fff; border: 2px solid var(--green); border-radius: 0.75rem;
+  padding: 0.75rem 1rem; box-shadow: 0 0.5rem 1.25rem rgba(27, 36, 32, 0.25);
+  font-size: 0.9rem;
+}
+.readout-box h2 { margin: 0 0 0.5rem; font-size: 1rem; }
+.readout-box p { margin: 0.2rem 0; }
+.readout-box output { font-weight: 700; color: var(--green-dark); }
+.readout-box ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.card img { width: 100%; height: auto; }
+@media (max-width: 40rem) { .readout-box { position: static; width: auto; margin: 1rem; } }

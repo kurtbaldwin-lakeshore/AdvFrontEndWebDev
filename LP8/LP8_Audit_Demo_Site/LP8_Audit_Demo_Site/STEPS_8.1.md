@@ -22,9 +22,23 @@ Pages: `demos/8.1-cls-bad.html`, `8.1-cls-good.html`, `8.1-image-lab.html`; `bef
 3. Open `demos/8.1-image-lab.html`. DevTools, Network tab: compare the two requests.
 4. Show the `srcset` and `sizes` attributes on the second image. Resize the window with Network open to see which file loads.
 
-## 4. The lazy-loading trap (slide 7)
-1. `before/index.html` has `loading="lazy"` on the hero. Run Lighthouse and show the LCP finding (LCP about 20 s).
-2. Open `after/index.html` and show the hero: `fetchpriority="high"`, no `loading` attribute, width and height set. Cards further down have `loading="lazy"`.
+## 4. The lazy-loading trap (slide 9, "Which Images Get loading="lazy"")
+Pages: `demos/8.1-lazy-bad.html` and `demos/8.1-lazy-good.html`. Serve the `demos/` folder (`python -m http.server`) and open them over `http://localhost`, not `file://`.
+The two pages are identical except for the hero image tag. Each shows a live readout (bottom right) with when the hero was requested, the LCP time, and how many images have been requested.
+
+1. Open `8.1-lazy-good.html`. DevTools, Network tab, set throttling to **Slow 3G**, tick **Disable cache**, then reload.
+2. Point at the readout: the hero is requested almost at once, LCP is the hero, and only **1 of 7** images is requested. The six cards are far below the fold, so they wait.
+3. View source. Hero: `fetchpriority="high"`, no `loading` attribute, `width` and `height` set. Cards: `loading="lazy"`.
+4. Scroll down to the "Upcoming group rides" cards. Watch the readout count climb to 7 and the Network tab fill in as each card nears the screen. That is lazy loading working as intended.
+5. Open `8.1-lazy-bad.html` and reload with the same Slow 3G setting. The only change is `loading="lazy"` on the hero. In my test (1280 x 720, Slow 3G style throttle) the hero request started at about 1.0 s instead of 0.45 s, and LCP was about 2.0 s instead of 1.6 s.
+6. Say the rule: **above the fold, never lazy. Below the fold, lazy.** The trap is putting `loading="lazy"` on everything.
+7. Optional: run Lighthouse on the bad page and show the finding that the LCP image was lazy loaded.
+
+Notes for the video:
+- Numbers change from run to run. Use the order (good is faster than bad), not the exact milliseconds.
+- With no throttling on a fast connection, Chrome starts some of the nearest cards early, so the count is not 1 of 7 at load. Use the Slow 3G setting.
+- The card images are small on purpose (about 15 KB each). The point is when they load, not how big they are.
+- Where it matters most: the same trap is on `before/index.html` (hero has `loading="lazy"`). `after/index.html` is the fix.
 
 ## 5. Modern CSS (slide 5)
 Nesting, container queries and `:has()` are on the slide only. Nothing in the demo site uses them, so type the examples live in DevTools or a scratch file. I did not build or test a demo for these.

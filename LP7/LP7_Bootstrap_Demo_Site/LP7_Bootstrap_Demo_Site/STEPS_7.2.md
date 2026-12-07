@@ -49,8 +49,7 @@ Narrow the window below 768px, click the toggler. In DevTools watch `aria-expand
 
 **4. Buttons in each card.**
 ```html
-<a href="#" class="btn btn-primary">View bike</a>
-<a href="#" class="btn btn-outline-secondary">Compare</a>
+	
 ```
 
 **5. Inspect in DevTools.** Click `.row`, `.col-md-4`, `.card`, and `.card-body`: all `display: flex`. Bootstrap's grid is the LP5 flexbox.

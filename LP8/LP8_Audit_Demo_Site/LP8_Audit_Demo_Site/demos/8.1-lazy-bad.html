@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lazy loading demo: the trap | Driftless demos</title>
+  <link rel="stylesheet" href="css/demo.css">
+  <link rel="stylesheet" href="css/lazy.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="wrap"><h1>Lazy loading demo: the trap</h1><p>Driftless Cycle Co. teaching demo</p></div></header>
+  <nav class="site-nav" aria-label="Demo pages"><div class="wrap"><ul>
+    <li><a href="8.1-cls-bad.html">8.1 CLS bad</a></li>
+    <li><a href="8.1-cls-good.html">8.1 CLS good</a></li>
+    <li><a href="8.1-image-lab.html">8.1 Image lab</a></li>
+    <li><a href="8.1-lazy-bad.html" aria-current="page">8.1 Lazy bad</a></li>
+    <li><a href="8.1-lazy-good.html">8.1 Lazy good</a></li>
+    <li><a href="8.2-alt-text.html">8.2 Alt text</a></li>
+    <li><a href="8.3-aria-demo.html">8.3 ARIA</a></li>
+  </ul></div></nav>
+  <main id="main"><div class="wrap">
+    <p class="panel bad"><strong>THE TRAP:</strong> <code>loading="lazy"</code> is on the hero, which is above the fold. The browser holds it back until layout is done. The six cards below also have <code>loading="lazy"</code>, which is correct.</p>
+    <img class="hero" src="lazy-images/hero.jpg" alt="Green hills under a blue sky with the words Ride the Driftless" width="1200" height="480" loading="lazy" data-name="Hero">
+
+    <section class="long">
+      <h2>Why ride the Driftless?</h2>
+      <p>Southwest Wisconsin has steep ridges, quiet gravel roads and river valleys that the glaciers skipped. This stretch of text is here on purpose. It pushes the ride cards far below the fold, so the browser has a reason to wait before it loads their images.</p>
+      <h2>Bike fitting</h2>
+      <p>A 45 minute fitting makes any bike more comfortable. We adjust saddle height, reach and cleat position, then take you for a short test ride.</p>
+      <h2>Repairs and tune-ups</h2>
+      <p>Flat fix $10. Basic tune-up $75. Full overhaul $180. Most tune-ups are done in two days, and we call before any work over the quote.</p>
+      <h2>Shop hours</h2>
+      <p>Tuesday to Saturday, 10am to 6pm. Closed Sunday and Monday.</p>
+      <h2>Rentals</h2>
+      <p>Hybrid, gravel and e-bikes by the day or the week. Helmets are included. Bring a photo ID.</p>
+      <h2>Kids and families</h2>
+      <p>Balance bikes, trailers and trail-a-bikes. We help you pick the right size and set it up for your child.</p>
+    </section>
+
+    <h2 id="rides">Upcoming group rides</h2>
+    <ul class="card-grid">
+      <li class="card"><img src="lazy-images/card-1.jpg" alt="Gravel loop: rolling green hills with a ride label" width="600" height="400" loading="lazy" data-name="Card 1">
+        <div class="card-body"><h3>Gravel loop</h3><p>Saturday 8:00 AM, 32 miles, mixed surface.</p></div></li>
+      <li class="card"><img src="lazy-images/card-2.jpg" alt="River road: rolling green hills with a ride label" width="600" height="400" loading="lazy" data-name="Card 2">
+        <div class="card-body"><h3>River road</h3><p>Flat and fast, 18 miles along the river.</p></div></li>
+      <li class="card"><img src="lazy-images/card-3.jpg" alt="Ridge climb: rolling green hills with a ride label" width="600" height="400" loading="lazy" data-name="Card 3">
+        <div class="card-body"><h3>Ridge climb</h3><p>Short and steep, 11 miles with 1,400 feet of climbing.</p></div></li>
+      <li class="card"><img src="lazy-images/card-4.jpg" alt="Valley spin: rolling green hills with a ride label" width="600" height="400" loading="lazy" data-name="Card 4">
+        <div class="card-body"><h3>Valley spin</h3><p>Easy 14 miles for all paces.</p></div></li>
+      <li class="card"><img src="lazy-images/card-5.jpg" alt="Coffee stop: rolling green hills with a ride label" width="600" height="400" loading="lazy" data-name="Card 5">
+        <div class="card-body"><h3>Coffee stop</h3><p>Slow 9 miles that ends with coffee.</p></div></li>
+      <li class="card"><img src="lazy-images/card-6.jpg" alt="Sunset ride: rolling green hills with a ride label" width="600" height="400" loading="lazy" data-name="Card 6">
+        <div class="card-body"><h3>Sunset ride</h3><p>Tuesday evening road night, 22 miles.</p></div></li>
+    </ul>
+    <p><a class="btn" href="#main">Back to top</a></p>
+  </div></main>
+  <footer class="site-footer"><div class="wrap"><p>&copy; 2026 Driftless Cycle Co. Teaching demo.</p></div></footer>
+
+  <aside class="readout-box" aria-label="Live image loading readout">
+    <h2>Live readout</h2>
+    <p>Hero requested at: <output id="heroStart">waiting</output></p>
+    <p>Largest paint (LCP): <output id="lcp">waiting</output></p>
+    <p>Images requested: <output id="count">0</output> of 7</p>
+    <ul id="log"></ul>
+  </aside>
+
+  <script>
+    // Teaching readout. Reads the browser's own timing entries. Not part of the lesson code.
+    var log = document.getElementById('log'), seen = {};
+    function ms(v) { return Math.round(v) + ' ms'; }
+    function update() {
+      var n = 0;
+      performance.getEntriesByType('resource').forEach(function (e) {
+        var m = e.name.match(/lazy-images\/(hero|card-\d)\.jpg/);
+        if (!m) return;
+        n++;
+        if (m[1] === 'hero') document.getElementById('heroStart').textContent = ms(e.startTime);
+        if (!seen[m[1]]) {
+          seen[m[1]] = true;
+          var li = document.createElement('li');
+          li.textContent = (m[1] === 'hero' ? 'Hero' : 'Card ' + m[1].slice(-1)) + ' requested at ' + ms(e.startTime);
+          log.appendChild(li);
+        }
+      });
+      document.getElementById('count').textContent = n;
+    }
+    new PerformanceObserver(function (list) {
+      var last = list.getEntries().pop();
+      document.getElementById('lcp').textContent = ms(last.startTime);
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+    new PerformanceObserver(update).observe({ type: 'resource', buffered: true });
+    update();
+  </script>
+</body>
+</html>

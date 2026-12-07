@@ -13,6 +13,7 @@ Guides: `STEPS_8.1.md` to `STEPS_8.4.md`. Answer key: `ISSUES_ANSWER_KEY.md` (do
 |---|---|
 | `8.1-cls-bad.html`, `8.1-cls-good.html` | 8.1 layout shift demo. Image arrives 1.5 s after the page. A live readout shows the layout shift score. |
 | `8.1-image-lab.html` | 8.1 image optimization. 3.9 MB original vs 3.5 KB WebP. |
+| `8.1-lazy-bad.html`, `8.1-lazy-good.html` | 8.1 lazy loading (slide 9). Hero with and without `loading="lazy"`. A live readout shows request times, LCP and how many images have loaded. Use Slow 3G throttling. |
 | `8.2-alt-text.html` | 8.2 weak vs good alt text. |
 | `8.3-aria-demo.html` | 8.3 `div role="button"`, `aria-labelledby` dialog, `aria-label` mistake, `aria-live`, `.sr-only`. |
 

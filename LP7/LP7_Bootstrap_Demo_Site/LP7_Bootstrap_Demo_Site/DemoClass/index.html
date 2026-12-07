@@ -10,7 +10,14 @@
       integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
       crossorigin="anonymous"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+    />
     <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -20,12 +27,56 @@
         <p>Bikes, repairs and group rides in southwest Wisconsin.</p>
       </div>
     </header>
-    <nav class="plain-nav" aria-label="Main">
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Main">
       <div class="container">
-        <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="nav-demo.html">Nav demo</a></li>
-        </ul>
+        <a class="navbar-brand" href="index.html">Driftless Cycle Co.</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html"
+                >Home</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                >Group Rides</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="#">Saturday gravel loop</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#">Tuesday road night</a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item" href="#">Ride safety</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="faqs.html">FAQs</a>
+            </li>
+          </ul>
+        </div>
       </div>
     </nav>
 
@@ -35,27 +86,218 @@
         Bikes, repairs and group rides, built on Bootstrap.
       </p>
 
-      <!-- 7.1: container > row > col. Full width on phones, half at 768px, a third at 992px -->
-      <div class="row g-3">
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="bg-primary text-white p-4">Column one</div>
+      <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <strong>Winter hours start Nov 1.</strong> Open Tuesday through
+        Saturday.
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="alert"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <h2 class="mt-4">Featured bikes</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="card h-100">
+            <img
+              src="images/bike-road.svg"
+              class="card-img-top"
+              alt="Road bike illustration"
+            />
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Road bike</h3>
+              <p class="card-text">
+                Light aluminium frame for fast pavement rides.
+              </p>
+              <div class="mt-auto d-flex gap-2">
+                <a href="#" class="btn btn-primary">View bike</a>
+                <a href="#" class="btn btn-outline-secondary">Compare</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="bg-primary text-white p-4">Column two</div>
+        <div class="col-12 col-md-4">
+          <div class="card h-100 card-featured">
+            <img
+              src="images/bike-gravel.svg"
+              class="card-img-top"
+              alt="Gravel bike illustration"
+            />
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Gravel bike</h3>
+              <p class="card-text">
+                Wider tires for the Driftless gravel roads.
+              </p>
+              <div class="mt-auto d-flex gap-2">
+                <a href="#" class="btn btn-primary">View bike</a>
+                <a href="#" class="btn btn-outline-secondary">Compare</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="bg-primary text-white p-4">Column three</div>
+        <div class="col-12 col-md-4">
+          <div class="card h-100">
+            <img
+              src="images/bike-ebike.svg"
+              class="card-img-top"
+              alt="E-bike illustration"
+            />
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">E-bike</h3>
+              <p class="card-text">Pedal assist for the big hills.</p>
+              <div class="mt-auto d-flex gap-2">
+                <a href="#" class="btn btn-primary">View bike</a>
+                <a href="#" class="btn btn-outline-secondary">Compare</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 7.1: utilities, no custom CSS -->
-      <div
-        class="d-flex justify-content-between align-items-center mt-4 mb-2 px-3 py-2 bg-light border"
+      <button
+        type="button"
+        class="btn btn-primary mt-4"
+        data-bs-toggle="modal"
+        data-bs-target="#fitModal"
       >
-        <span class="fw-bold">Utility classes at work</span>
-        <span class="d-none d-md-block"
-          >Hidden on phones, shown from 768px</span
+        Book a bike fitting
+      </button>
+
+      <div
+        class="modal fade"
+        id="fitModal"
+        tabindex="-1"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="fitModalTitle"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 class="modal-title fs-5" id="fitModalTitle">
+                Book a bike fitting
+              </h2>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <p>
+                A fitting takes about 45 minutes. Call the shop or use the
+                contact page to pick a time.
+              </p>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                data-bs-dismiss="modal"
+              >
+                Not now
+              </button>
+              <a href="contact.html" class="btn btn-primary">Go to contact</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="gallery"
+        class="carousel slide mt-4"
+        data-bs-ride="false"
+        role="region"
+        aria-label="Shop photo gallery"
+      >
+        <div class="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#gallery"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="Slide 1: The shop on Main Street"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#gallery"
+            data-bs-slide-to="1"
+            aria-label="Slide 2: Road bikes"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#gallery"
+            data-bs-slide-to="2"
+            aria-label="Slide 3: Gravel bikes"
+          ></button>
+        </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img
+              src="images/shop.svg"
+              class="d-block w-100"
+              alt="Driftless Cycle Co. storefront with green sign"
+            />
+          </div>
+          <div class="carousel-item active">
+            <img
+              src="images/bike-road.svg"
+              class="d-block w-100"
+              alt="Driftless Cycle Co. storefront with green sign"
+            />
+          </div>
+          <div class="carousel-item active">
+            <img
+              src="images/bike-ebike.svg"
+              class="d-block w-100"
+              alt="Driftless Cycle Co. storefront with green sign"
+            />
+          </div>
+
+          <!-- two more .carousel-item -->
+        </div>
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#gallery"
+          data-bs-slide="prev"
         >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span
+          ><span class="visually-hidden">Previous slide</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#gallery"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span
+          ><span class="visually-hidden">Next slide</span>
+        </button>
+      </div>
+
+      <h2 class="mt-5">
+        Trail fund
+        <span class="badge text-bg-primary"
+          >New<span class="visually-hidden"> this season</span></span
+        >
+      </h2>
+      <p id="fundLabel">Community gravel trail fund: 65% of goal</p>
+      <div
+        class="progress"
+        role="progressbar"
+        aria-labelledby="fundLabel"
+        aria-valuenow="65"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <div class="progress-bar" style="width: 65%">65%</div>
       </div>
     </main>
 
